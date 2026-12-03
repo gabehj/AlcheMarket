@@ -8,7 +8,14 @@ import java.util.Random;
 import java.util.Scanner;
 import org.junit.Test;
 
+/**
+ * Public type CustomerDialogueTest.
+ */
 public class CustomerDialogueTest {
+        /**
+     * Performs the selectsOneIngredientAtATimeAndOnlyServesOnBrew operation.
+     */
+
     @Test
     public void selectsOneIngredientAtATimeAndOnlyServesOnBrew() {
         Game game = new Game("Tester", 15L);
@@ -35,6 +42,11 @@ public class CustomerDialogueTest {
         assertTrue(transcript.contains("HERBS FOR SALE"));
     }
 
+        /**
+     * Performs the counterFitsWideAndNarrowTerminals operation.
+     */
+
+
     @Test
     public void counterFitsWideAndNarrowTerminals() {
         Game game = new Game("Tester", 0L);
@@ -54,6 +66,11 @@ public class CustomerDialogueTest {
         }
     }
 
+        /**
+     * Performs the everyPoolContainsFiveDistinctRenderableLines operation.
+     */
+
+
     @Test
     public void everyPoolContainsFiveDistinctRenderableLines() {
         CustomerDialogue dialogue = new CustomerDialogue();
@@ -65,6 +82,9 @@ public class CustomerDialogueTest {
                     String line = dialogue.draw(type, event, "Healing", "Adrenaline",
                         new Random() {
                             @Override
+                            /**
+                             * Performs the nextInt operation.
+                             */
                             public int nextInt(int bound) {
                                 assertTrue(bound >= 5);
                                 return choice;
@@ -80,6 +100,11 @@ public class CustomerDialogueTest {
             }
         }
     }
+
+        /**
+     * Performs the redisplayReusesGreetingAndWrongPotionNamesBothOrders operation.
+     */
+
 
     @Test
     public void redisplayReusesGreetingAndWrongPotionNamesBothOrders() {

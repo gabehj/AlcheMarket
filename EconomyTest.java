@@ -3,7 +3,14 @@ import static org.junit.Assert.*;
 import java.util.List;
 import org.junit.Test;
 
+/**
+ * Public type EconomyTest.
+ */
 public class EconomyTest {
+        /**
+     * Performs the unaffordableFormulaLeavesBookAndBalanceUnchanged operation.
+     */
+
     @Test
     public void unaffordableFormulaLeavesBookAndBalanceUnchanged() {
         Game game = new Game("Tester", 0L);
@@ -31,6 +38,11 @@ public class EconomyTest {
         assertSame(dealer, game.currentCustomer());
     }
 
+        /**
+     * Performs the invalidPriceRequestsAreRejected operation.
+     */
+
+
     @Test
     public void invalidPriceRequestsAreRejected() {
         Game game = new Game("Tester", 0L);
@@ -44,6 +56,11 @@ public class EconomyTest {
         assertThrows(IllegalArgumentException.class,
             () -> game.recipeOfferNeedsLockedHerbs("Unknown potion"));
     }
+
+        /**
+     * Performs the zeroStockRejectsBrewingWithoutAdvancingTheQueue operation.
+     */
+
 
     @Test
     public void zeroStockRejectsBrewingWithoutAdvancingTheQueue() {
@@ -72,6 +89,11 @@ public class EconomyTest {
         assertEquals(reputation, game.getReputation());
         assertEquals(0, game.getDailySales());
     }
+
+        /**
+     * Performs the sellingAndRestockingCarryAcrossDailySettlement operation.
+     */
+
 
     @Test
     public void sellingAndRestockingCarryAcrossDailySettlement() {
@@ -112,6 +134,11 @@ public class EconomyTest {
         assertEquals(0, game.getDailyGoldChange());
     }
 
+        /**
+     * Performs the moonpetalUnlocksOneSpecialOrderAndPaysOnDelivery operation.
+     */
+
+
     @Test
     public void moonpetalUnlocksOneSpecialOrderAndPaysOnDelivery() {
         Game game = new Game("Tester", 0L);
@@ -145,6 +172,11 @@ public class EconomyTest {
         assertTrue(game.isDayClosed());
     }
 
+        /**
+     * Performs the suppliersHaveDistinctCatalogsAndLeaveALateMoonpetalOffer operation.
+     */
+
+
     @Test
     public void suppliersHaveDistinctCatalogsAndLeaveALateMoonpetalOffer() {
         for (long seed : List.of(0L, 15L, 123L)) {
@@ -163,6 +195,11 @@ public class EconomyTest {
         }
     }
 
+        /**
+     * Performs the pricesVaryByHerbAndByDayAndTheMarkupRoundsUp operation.
+     */
+
+
     @Test
     public void pricesVaryByHerbAndByDayAndTheMarkupRoundsUp() {
         Game game = new Game("Tester", 0L);
@@ -178,6 +215,11 @@ public class EconomyTest {
         game.startNextDay();
         assertNotEquals(before, game.herbPrice(recipe.get(0)));
     }
+
+        /**
+     * Performs the pastTipsAndPurchasedFormulasStayInTheBook operation.
+     */
+
 
     @Test
     public void pastTipsAndPurchasedFormulasStayInTheBook() {
@@ -218,6 +260,11 @@ public class EconomyTest {
         assertFalse(game.getRecipeTips().isEmpty());
     }
 
+        /**
+     * Performs the dealerOffersNamedFormulasBeyondTheUnlockedIngredients operation.
+     */
+
+
     @Test
     public void dealerOffersNamedFormulasBeyondTheUnlockedIngredients() {
         Game game = new Game("Tester", 0L);
@@ -232,6 +279,11 @@ public class EconomyTest {
             assertTrue(game.recipeOfferPrice(potion) > 0);
         }
     }
+
+        /**
+     * Performs the negotiatedTradesAdjustReputationOnlyWhenTheyComplete operation.
+     */
+
 
     @Test
     public void negotiatedTradesAdjustReputationOnlyWhenTheyComplete() {
@@ -254,6 +306,11 @@ public class EconomyTest {
         assertEquals(game.dealPrice(game.herbPrice(herb), false, -20), game.buyHerb(1, 1, -20));
         assertEquals(63, game.getReputation());
     }
+
+        /**
+     * Performs the trustedRatesApplyAutomaticallyToBothSides operation.
+     */
+
 
     @Test
     public void trustedRatesApplyAutomaticallyToBothSides() {

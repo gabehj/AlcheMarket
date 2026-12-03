@@ -9,7 +9,14 @@ import java.util.NoSuchElementException;
 import java.util.Scanner;
 import org.junit.Test;
 
+/**
+ * Public type PrototypeTest.
+ */
 public class PrototypeTest {
+        /**
+     * Performs the modelCompletesTheDailyQueueWithoutAView operation.
+     */
+
     @Test
     public void modelCompletesTheDailyQueueWithoutAView() {
         Game game = new Game("Tester", 15L);
@@ -26,6 +33,11 @@ public class PrototypeTest {
         assertEquals(65, game.getReputation());
         assertThrows(NoSuchElementException.class, () -> game.serve(recipe));
     }
+
+        /**
+     * Performs the controllerRejectsScopeInputsThenRunsToCompletion operation.
+     */
+
 
     @Test
     public void controllerRejectsScopeInputsThenRunsToCompletion() {
@@ -67,6 +79,11 @@ public class PrototypeTest {
         assertEquals(65, game.getReputation());
     }
 
+        /**
+     * Performs the malformedPurchasesLeaveTheHerbalistAndStockInPlace operation.
+     */
+
+
     @Test
     public void malformedPurchasesLeaveTheHerbalistAndStockInPlace() {
         Game game = new Game("Tester", 0L);
@@ -88,6 +105,11 @@ public class PrototypeTest {
             assertEquals(50, game.getReputation());
         }
     }
+
+        /**
+     * Performs the poisonEndsGameAndFurtherServiceLeavesStateUnchanged operation.
+     */
+
 
     @Test
     public void poisonEndsGameAndFurtherServiceLeavesStateUnchanged() {
@@ -123,6 +145,11 @@ public class PrototypeTest {
         assertEquals(0, game.getReputation());
         assertEquals(discoveries, game.getDiscoveredPotionCount());
     }
+
+        /**
+     * Performs the modelRejectsInvalidSelectionsWithoutServing operation.
+     */
+
 
     @Test
     public void modelRejectsInvalidSelectionsWithoutServing() {

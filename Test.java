@@ -1,4 +1,13 @@
+/**
+ * Small command-line smoke test for the starter game flow.
+ */
 public class Test {
+    /**
+     * Creates a game and verifies that the first starter recipe advances the customer queue.
+     *
+     * @param args ignored
+     * @throws AssertionError if the smoke-test expectations fail
+     */
     public static void main(String[] args) {
         Game game = new Game("Paracelsus");
         Customer first = game.currentCustomer();

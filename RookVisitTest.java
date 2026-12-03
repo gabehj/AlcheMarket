@@ -6,7 +6,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 import org.junit.Test;
 
+/**
+ * Public type RookVisitTest.
+ */
 public class RookVisitTest {
+        /**
+     * Performs the insufficientGoldBlocksBothTheStakeAndTheLoan operation.
+     */
+
     @Test
     public void insufficientGoldBlocksBothTheStakeAndTheLoan() {
         Game game = new Game("Tester", 0L);
@@ -29,6 +36,11 @@ public class RookVisitTest {
         assertEquals(0, game.stockOf(Game.RARE_HERB));
     }
 
+        /**
+     * Performs the lossChargesOnceAndCarriesIntoTheNextVisit operation.
+     */
+
+
     @Test
     public void lossChargesOnceAndCarriesIntoTheNextVisit() {
         Game game = new Game("Tester", 0L);
@@ -45,6 +57,11 @@ public class RookVisitTest {
         assertEquals(25, game.getGold());
         assertEquals(RookVisit.Result.LOST, nextVisit(game).getPreviousResult());
     }
+
+        /**
+     * Performs the winnerCanClaimHerbAndTieDoesNotCharge operation.
+     */
+
 
     @Test
     public void winnerCanClaimHerbAndTieDoesNotCharge() {
@@ -65,6 +82,11 @@ public class RookVisitTest {
         assertEquals(30, tied.getGold());
         assertEquals(RookVisit.Result.TIED, nextVisit(tied).getPreviousResult());
     }
+
+        /**
+     * Performs the controllerShowsOptionalStoryAndLetsRookRepayTheLoan operation.
+     */
+
 
     @Test
     public void controllerShowsOptionalStoryAndLetsRookRepayTheLoan() {

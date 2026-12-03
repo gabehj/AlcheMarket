@@ -4,7 +4,14 @@ import java.util.List;
 import java.util.function.Predicate;
 import org.junit.Test;
 
+/**
+ * Public type AdvancedOrderTest.
+ */
 public class AdvancedOrderTest {
+        /**
+     * Performs the valeNeedsTwoBottlesAndPaysOnceAfterCombining operation.
+     */
+
     @Test
     public void valeNeedsTwoBottlesAndPaysOnceAfterCombining() {
         Game game = new Game("Tester", 0L);
@@ -48,6 +55,11 @@ public class AdvancedOrderTest {
         assertEquals(1, game.getDailySales());
         assertThrows(IllegalStateException.class, () -> game.combineAdvancedOrder(0));
     }
+
+        /**
+     * Performs the ordinaryTierTwoOrdersOnlyAppearAfterValeVisits operation.
+     */
+
 
     @Test
     public void ordinaryTierTwoOrdersOnlyAppearAfterValeVisits() {

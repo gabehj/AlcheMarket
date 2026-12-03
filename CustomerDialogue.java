@@ -10,15 +10,32 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+/**
+ * Loads and selects randomized customer dialogue by customer type and event.
+ */
 public class CustomerDialogue {
+    /**
+     * Dialogue events that can occur during a customer encounter.
+     */
     public enum Event {
-        GREETING, CORRECT, WRONG
+        /** A greeting spoken when the customer arrives. */
+        GREETING,
+        /** Dialogue spoken after a correct delivery. */
+        CORRECT,
+        /** Dialogue spoken after an incorrect delivery. */
+        WRONG
     }
 
     private static final String RESOURCE = "/customer-dialogue.tsv";
     private final Map<CustomerType, Map<Event, List<String>>> pools =
         new EnumMap<>(CustomerType.class);
 
+    /**
+     * Loads dialogue resource data and validates that every pool has enough entries.
+     *
+     * @throws IllegalStateException if the resource or required data is missing or invalid
+     * @throws java.io.UncheckedIOException if the resource cannot be read
+     */
     public CustomerDialogue() {
         InputStream stream = CustomerDialogue.class.getResourceAsStream(RESOURCE);
         if (stream == null) {
@@ -67,6 +84,19 @@ public class CustomerDialogue {
         }
     }
 
+    /**
+     * Randomly draws dialogue for a customer event and substitutes potion placeholders.
+     *
+     * @param type customer category
+     * @param event dialogue event
+     * @param requested potion requested by the customer
+     * @param brewed potion that was actually brewed
+     * @param random random source for selecting a line
+     * @return formatted dialogue line
+     */
+    /**
+     * Performs the draw operation.
+     */
     public String draw(CustomerType type, Event event, String requested, String brewed,
         Random random) {
         List<String> pool = pools.get(type).get(event);

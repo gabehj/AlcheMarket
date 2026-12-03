@@ -5,10 +5,16 @@ import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 
+/**
+ * Public type PlayerTest.
+ */
 public class PlayerTest {
         private Player player;
  
     @Before
+    /**
+     * Performs the setUp operation.
+     */
     public void setUp() {
         player = new Player("Tester");
     }
@@ -17,12 +23,22 @@ public class PlayerTest {
         return new ArrayList<>(List.of(ingredients));
     }
  
+        /**
+     * Performs the constructorSetsNameZeroReputationAndNoRecipes operation.
+     */
+
+ 
     @Test
     public void constructorSetsNameZeroReputationAndNoRecipes() {
         assertEquals("Tester", player.getName());
         assertEquals(0, player.getReputation());
         assertTrue(player.getSavedRecipes().isEmpty());
     }
+ 
+        /**
+     * Performs the setReputationReplacesValue operation.
+     */
+
  
     @Test
     public void setReputationReplacesValue() {
@@ -32,12 +48,22 @@ public class PlayerTest {
         assertEquals(-5, player.getReputation());
     }
  
+        /**
+     * Performs the increaseReputationAddsAmount operation.
+     */
+
+ 
     @Test
     public void increaseReputationAddsAmount() {
         player.setReputation(50);
         player.increaseReputation(15);
         assertEquals(65, player.getReputation());
     }
+ 
+        /**
+     * Performs the decreaseReputationSubtractsAmountAndCanGoNegative operation.
+     */
+
  
     @Test
     public void decreaseReputationSubtractsAmountAndCanGoNegative() {
@@ -47,6 +73,11 @@ public class PlayerTest {
         player.decreaseReputation(50);
         assertEquals(-43, player.getReputation());
     }
+ 
+        /**
+     * Performs the saveRecipeStoresNewRecipeUnderPotion operation.
+     */
+
  
     @Test
     public void saveRecipeStoresNewRecipeUnderPotion() {
@@ -58,6 +89,11 @@ public class PlayerTest {
         assertEquals(r, player.getSavedRecipes().get("Healing").get(0));
     }
  
+        /**
+     * Performs the saveRecipeDoesNotAddDuplicate operation.
+     */
+
+ 
     @Test
     public void saveRecipeDoesNotAddDuplicate() {
         player.saveRecipe("Healing", recipe("A", "B", "C"));
@@ -65,6 +101,11 @@ public class PlayerTest {
  
         assertEquals(1, player.getSavedRecipes().get("Healing").size());
     }
+ 
+        /**
+     * Performs the saveRecipeKeepsMultipleDifferentRecipesForSamePotion operation.
+     */
+
  
     @Test
     public void saveRecipeKeepsMultipleDifferentRecipesForSamePotion() {
@@ -74,6 +115,11 @@ public class PlayerTest {
         assertEquals(1, player.getSavedRecipes().size());
         assertEquals(2, player.getSavedRecipes().get("Healing").size());
     }
+ 
+        /**
+     * Performs the saveRecipeTracksDifferentPotionsSeparately operation.
+     */
+
  
     @Test
     public void saveRecipeTracksDifferentPotionsSeparately() {
@@ -85,6 +131,11 @@ public class PlayerTest {
         assertTrue(player.getSavedRecipes().containsKey("Invisibility"));
     }
  
+        /**
+     * Performs the ingredientOrderMattersForDuplicateCheck operation.
+     */
+
+ 
     @Test
     public void ingredientOrderMattersForDuplicateCheck() {
         player.saveRecipe("Healing", recipe("A", "B", "C"));
@@ -92,6 +143,11 @@ public class PlayerTest {
  
         assertEquals(2, player.getSavedRecipes().get("Healing").size());
     }
+ 
+        /**
+     * Performs the forgetRecipesClearsSavedRecipes operation.
+     */
+
  
     @Test
     public void forgetRecipesClearsSavedRecipes() {
@@ -101,6 +157,11 @@ public class PlayerTest {
         assertTrue(player.getSavedRecipes().isEmpty());
     }
  
+        /**
+     * Performs the forgetRecipesDoesNotChangeReputation operation.
+     */
+
+ 
     @Test
     public void forgetRecipesDoesNotChangeReputation() {
         player.setReputation(42);
@@ -109,6 +170,11 @@ public class PlayerTest {
  
         assertEquals(42, player.getReputation());
     }
+ 
+        /**
+     * Performs the saveRecipeWorksAgainAfterForgetting operation.
+     */
+
  
     @Test
     public void saveRecipeWorksAgainAfterForgetting() {

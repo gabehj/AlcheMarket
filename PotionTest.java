@@ -4,10 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.Test;
 
+/**
+ * Public type PotionTest.
+ */
 public class PotionTest {
      private static ArrayList<String> recipe(String... ingredients) {
         return new ArrayList<>(List.of(ingredients));
     }
+ 
+        /**
+     * Performs the nameOnlyConstructorIsNonPoisonWithNoRecipes operation.
+     */
+
  
     @Test
     public void nameOnlyConstructorIsNonPoisonWithNoRecipes() {
@@ -18,6 +26,11 @@ public class PotionTest {
         assertTrue(potion.getRecipes().isEmpty());
     }
  
+        /**
+     * Performs the poisonConstructorSetsPoisonFlag operation.
+     */
+
+ 
     @Test
     public void poisonConstructorSetsPoisonFlag() {
         Potion poison = new Potion("Poison: Throat-Melter", true);
@@ -27,6 +40,11 @@ public class PotionTest {
         assertFalse(notPoison.isPoison());
         assertTrue(poison.getRecipes().isEmpty());
     }
+ 
+        /**
+     * Performs the recipesConstructorStoresRecipesAndIsNotPoison operation.
+     */
+
  
     @Test
     public void recipesConstructorStoresRecipesAndIsNotPoison() {
@@ -40,6 +58,11 @@ public class PotionTest {
         assertEquals(recipe("A", "B", "C"), potion.getRecipes().get(0));
     }
  
+        /**
+     * Performs the fullConstructorStoresRecipesAndPoisonFlag operation.
+     */
+
+ 
     @Test
     public void fullConstructorStoresRecipesAndPoisonFlag() {
         ArrayList<ArrayList<String>> recipes = new ArrayList<>();
@@ -51,6 +74,11 @@ public class PotionTest {
         assertEquals(1, potion.getRecipes().size());
     }
  
+        /**
+     * Performs the addRecipeAppendsToRecipes operation.
+     */
+
+ 
     @Test
     public void addRecipeAppendsToRecipes() {
         Potion potion = new Potion("Healing");
@@ -61,6 +89,11 @@ public class PotionTest {
         assertEquals(recipe("A", "B", "D"), potion.getRecipes().get(1));
     }
  
+        /**
+     * Performs the checkRecipeFindsAddedRecipe operation.
+     */
+
+ 
     @Test
     public void checkRecipeFindsAddedRecipe() {
         Potion potion = new Potion("Healing");
@@ -68,6 +101,11 @@ public class PotionTest {
  
         assertTrue(potion.checkRecipe(recipe("A", "B", "C")));
     }
+ 
+        /**
+     * Performs the checkRecipeRejectsUnknownRecipe operation.
+     */
+
  
     @Test
     public void checkRecipeRejectsUnknownRecipe() {
@@ -78,10 +116,20 @@ public class PotionTest {
         assertFalse(potion.checkRecipe(recipe("A", "B")));
     }
  
+        /**
+     * Performs the checkRecipeIsFalseWhenPotionHasNoRecipes operation.
+     */
+
+ 
     @Test
     public void checkRecipeIsFalseWhenPotionHasNoRecipes() {
         assertFalse(new Potion("Healing").checkRecipe(recipe("A", "B", "C")));
     }
+ 
+        /**
+     * Performs the checkRecipeMatchesAnyOfSeveralRecipes operation.
+     */
+
  
     @Test
     public void checkRecipeMatchesAnyOfSeveralRecipes() {
@@ -92,6 +140,11 @@ public class PotionTest {
         assertTrue(potion.checkRecipe(recipe("D", "E", "F")));
     }
  
+        /**
+     * Performs the checkRecipeIsOrderSensitive operation.
+     */
+
+ 
     @Test
     public void checkRecipeIsOrderSensitive() {
         Potion potion = new Potion("Healing");
@@ -101,6 +154,11 @@ public class PotionTest {
         assertFalse(potion.checkRecipe(recipe("C", "B", "A")));
     }
  
+        /**
+     * Performs the toStringShowsNamePoisonFlagAndRecipes operation.
+     */
+
+ 
     @Test
     public void toStringShowsNamePoisonFlagAndRecipes() {
         Potion potion = new Potion("Healing");
@@ -109,10 +167,20 @@ public class PotionTest {
         assertEquals("Name: Healing\nisPoison: false\nRecipe: [A, B, C]\n", potion.toString());
     }
  
+        /**
+     * Performs the toStringWithNoRecipesHasNoRecipeLines operation.
+     */
+
+ 
     @Test
     public void toStringWithNoRecipesHasNoRecipeLines() {
         assertEquals("Name: Healing\nisPoison: false\n", new Potion("Healing").toString());
     }
+ 
+        /**
+     * Performs the equalsPotionComparesByNameOnly operation.
+     */
+
  
     @Test
     public void equalsPotionComparesByNameOnly() {
@@ -123,6 +191,11 @@ public class PotionTest {
         assertTrue(a.equals(b));
         assertFalse(a.equals(c));
     }
+ 
+        /**
+     * Performs the equalsObjectStillUsesIdentity operation.
+     */
+
  
     @Test
     public void equalsObjectStillUsesIdentity() {

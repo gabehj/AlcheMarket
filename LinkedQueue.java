@@ -2,6 +2,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+/**
+ * A singly linked FIFO queue that rejects {@code null} entries.
+ *
+ * @param <T> element type
+ */
 public class LinkedQueue<T> {
     private static class Node<T> {
         private final T value;
@@ -15,6 +20,18 @@ public class LinkedQueue<T> {
     private Node<T> head;
     private Node<T> tail;
 
+    /**
+     * Creates an empty queue.
+     */
+    public LinkedQueue() {
+    }
+
+    /**
+     * Adds a non-null value to the back of the queue.
+     *
+     * @param value value to enqueue
+     * @throws IllegalArgumentException if {@code value} is {@code null}
+     */
     public void enqueue(T value) {
         if (value == null) {
             throw new IllegalArgumentException("A queue entry cannot be null.");
@@ -29,6 +46,12 @@ public class LinkedQueue<T> {
         tail = node;
     }
 
+    /**
+     * Removes and returns the value at the front of the queue.
+     *
+     * @return front value
+     * @throws java.util.NoSuchElementException if the queue is empty
+     */
     public T dequeue() {
         T value = peek();
         head = head.next;
@@ -38,6 +61,12 @@ public class LinkedQueue<T> {
         return value;
     }
 
+    /**
+     * Gets the front value without removing it.
+     *
+     * @return front value
+     * @throws java.util.NoSuchElementException if the queue is empty
+     */
     public T peek() {
         if (isEmpty()) {
             throw new NoSuchElementException("The queue is empty.");
@@ -45,10 +74,20 @@ public class LinkedQueue<T> {
         return head.value;
     }
 
+    /**
+     * Reports whether the queue contains no values.
+     *
+     * @return {@code true} if empty
+     */
     public boolean isEmpty() {
         return head == null;
     }
 
+    /**
+     * Gets an immutable snapshot of the queue in FIFO order.
+     *
+     * @return queue contents as an immutable list
+     */
     public List<T> snapshot() {
         List<T> entries = new ArrayList<>();
         for (Node<T> node = head; node != null; node = node.next) {
@@ -57,3 +96,4 @@ public class LinkedQueue<T> {
         return List.copyOf(entries);
     }
 }
+

@@ -5,12 +5,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+/**
+ * Core game state and rules engine for AlcheMarket.
+ */
 public class Game {
-    
+    /**
+     * Outcomes of attempting to serve or brew an order.
+     */
     public enum Outcome {
         CORRECT, WRONG_POTION, DUD, POISON
     }
 
+    /**
+     * Detailed result of a potion-serving action.
+     */
     public static final class ServiceResult {
         private final Outcome outcome;
         private final String brewedPotion;
@@ -26,28 +34,58 @@ public class Game {
             this.goldEarned = goldEarned;
         }
 
+        /**
+         * Gets the brewing outcome.
+         *
+         * @return outcome
+         */
         public Outcome getOutcome() {
             return outcome;
         }
 
+        /**
+         * Gets the name of the potion produced.
+         *
+         * @return brewed potion name, or {@code null} for a dud
+         */
         public String getBrewedPotion() {
             return brewedPotion;
         }
 
+        /**
+         * Gets the gold earned from this action.
+         *
+         * @return gold earned
+         */
         public int getGoldEarned() {
             return goldEarned;
         }
     }
 
+    /**
+     * Public constant or field RECIPE_SIZE.
+     */
     public static final int RECIPE_SIZE = 3;
     private static final int STARTING_INGREDIENTS = 4;
     private static final double RECIPE_COVERAGE = 0.75;
     private static final List<String> NEW_HERBS = List.of("Silverleaf", "Emberroot", "Frostmint");
     private static final List<String> NEW_POTIONS = List.of("Fever Tonic", "Emberguard Draught",
         "Frostveil Elixir");
+    /**
+     * Public constant or field RARE_HERB.
+     */
     public static final String RARE_HERB = "Moonpetal";
+    /**
+     * Public constant or field RARE_REPUTATION.
+     */
     public static final int RARE_REPUTATION = 65;
+    /**
+     * Public constant or field RARE_DAILY_SALES.
+     */
     public static final int RARE_DAILY_SALES = 2;
+    /**
+     * Public constant or field TRUSTED_REPUTATION.
+     */
     public static final int TRUSTED_REPUTATION = 80;
 
     private List<String> ingredientNames;
@@ -75,14 +113,28 @@ public class Game {
     private int previousVisitorCount;
     private boolean specialQueued;
 
+    /**
+     * Creates a game with the default player name and a random seed.
+     */
     public Game() {
         this("Paracelsus");
     }
 
+    /**
+     * Creates a named game with a random seed.
+     *
+     * @param name player name
+     */
     public Game(String name) {
         this(name, new Random().nextLong());
     }
 
+    /**
+     * Creates a named game with a deterministic seed.
+     *
+     * @param name player name
+     * @param seed random seed
+     */
     public Game(String name, long seed) {
         Random random = new Random(seed);
         arrivals = new Random(~seed);
@@ -446,6 +498,14 @@ public class Game {
                 List.of(starterRecipe, newFormulas.get(0)));
     }
 
+    /**
+     * Brews the next component for the current advanced order.
+     *
+     * @param ingredients selected ingredient names
+     * @return name of the prepared component
+     * @throws IllegalArgumentException if the recipe or order state is invalid
+     * @throws IllegalStateException if no advanced order is active
+     */
     public String brewAdvancedComponent(List<String> ingredients) {
         AdvancedOrder order = currentAdvancedOrder();
         int slot = order.getPreparedCount();
@@ -464,6 +524,14 @@ public class Game {
         return expected;
     }
 
+    /**
+     * Combines prepared components and delivers the final advanced potion.
+     *
+     * @param haggle negotiated price adjustment
+     * @return detailed delivery result
+     * @throws IllegalArgumentException if the components are incomplete or haggle invalid
+     * @throws IllegalStateException if no advanced order is active
+     */
     public ServiceResult combineAdvancedOrder(int haggle) {
         AdvancedOrder order = currentAdvancedOrder();
         validateHaggle(haggle);
@@ -642,6 +710,12 @@ public class Game {
     // RECIPE-MAKING ALGORITHM
     // Space: O((N! / (M! * (N - M)!)) * M)  = O(M(C(N,M))), where N is the length of ingredentNames and M is the length of each Recipe
     // Time:  O((N! / (M! * (N - M)!)) * M)  = O(M(C(N,M))), where N is the length of ingredentNames and M is the length of each Recipe
+    /*
+     * Recursively append an ingredient for each ingredient appearing later in the list,
+     * then run the function again with the new ingredients until all recipes of the desired length are generated.
+     * @param start index from which to start using ingredients  default: 0
+     * @param combo the current ingredients in a recipe   default: empty list
+    */
     private void generateRecipeCombos(int start, ArrayList<String> combo) {
         
         // Base Case: Add recipe to combos when it is complete
@@ -663,14 +737,33 @@ public class Game {
     }
 
     // 
+    /**
+     * Serves the current customer using the selected ingredients.
+     *
+     * @param ingredients selected ingredient names
+     * @return serving outcome
+     */
     public Outcome serve(List<String> ingredients) {
         return serveWithDetails(ingredients).getOutcome();
     }
 
+    /**
+     * Serves the current customer and returns detailed outcome information.
+     *
+     * @param ingredients selected ingredient names
+     * @return detailed serving result
+     */
     public ServiceResult serveWithDetails(List<String> ingredients) {
         return serveWithDetails(ingredients, 0);
     }
 
+    /**
+     * Serves the current customer with a negotiated price adjustment.
+     *
+     * @param ingredients selected ingredient names
+     * @param haggle negotiated price adjustment
+     * @return detailed serving result
+     */
     public ServiceResult serveWithDetails(List<String> ingredients, int haggle) {
         requireOpen();
         validateHaggle(haggle);
@@ -733,10 +826,21 @@ public class Game {
 
     // GETTERS
 
+    /**
+     * Gets the customer currently at the counter.
+     *
+     * @return current customer
+     * @throws java.util.NoSuchElementException if the queue is empty
+     */
     public Customer currentCustomer() {
         return customers.peek();
     }
 
+    /**
+     * Gets names of customers waiting after the current one.
+     *
+     * @return immutable waiting-customer names
+     */
     public List<String> waitingCustomerNames() {
         return customers.snapshot().stream().skip(1)
             .map(customer -> (customer instanceof SpecialCustomer || customer instanceof RookVisit
@@ -746,14 +850,29 @@ public class Game {
             .collect(java.util.stream.Collectors.toUnmodifiableList());
     }
 
+    /**
+     * Reports whether reputation has dropped below the winning threshold.
+     *
+     * @return {@code true} if the game is over
+     */
     public boolean isOver() {
         return getReputation() <= 0;
     }
 
+    /**
+     * Reports whether the current day has no remaining customers.
+     *
+     * @return {@code true} if the day is closed
+     */
     public boolean isDayClosed() {
         return customers.isEmpty();
     }
 
+    /**
+     * Starts the next day after closing the current day.
+     *
+     * @throws IllegalStateException if the current day is not closed
+     */
     public void startNextDay() {
         if (isOver() || !isDayClosed()) {
             throw new IllegalStateException("Finish the current day first.");
@@ -768,6 +887,11 @@ public class Game {
         fillDay();
     }
 
+    /**
+     * Moves the current customer out of the encounter without serving it.
+     *
+     * @throws IllegalStateException if an action is still required
+     */
     public void declineCustomer() {
         requireOpen();
         if (currentCustomer() instanceof RookVisit) {
@@ -786,6 +910,12 @@ public class Game {
         rememberTip(visitor);
     }
 
+    /**
+     * Draws Rook's and the player's cards for the current visit.
+     *
+     * @throws IllegalStateException if a draw is already available
+     * @throws IllegalArgumentException if the wager is unaffordable
+     */
     public void drawWithRook() {
         RookVisit rook = currentRook();
         if (rook.hasDrawn() || rook.getNumber() == 4) {
@@ -805,6 +935,13 @@ public class Game {
         }
     }
 
+    /**
+     * Resolves a Rook card round.
+     *
+     * @param takeHerb whether to claim Moonpetal instead of gold
+     * @throws IllegalStateException if no cards have been drawn
+     * @throws IllegalArgumentException if no prize can be claimed
+     */
     public void finishRookRound(boolean takeHerb) {
         RookVisit rook = currentRook();
         if (!rook.hasDrawn()) {
@@ -829,6 +966,12 @@ public class Game {
         customers.dequeue();
     }
 
+    /**
+     * Lends gold to Rook for his charter.
+     *
+     * @throws IllegalStateException if the loan is unavailable
+     * @throws IllegalArgumentException if gold is insufficient
+     */
     public void lendToRook() {
         RookVisit rook = currentRook();
         if (rook.getNumber() != 3 || rook.hasDrawn()) {
@@ -842,6 +985,11 @@ public class Game {
         customers.dequeue();
     }
 
+    /**
+     * Collects Rook's due Moonpetal repayment.
+     *
+     * @throws IllegalStateException if no repayment is due
+     */
     public void collectRookRepayment() {
         if (currentRook().getNumber() != 4) {
             throw new IllegalStateException("No repayment is due.");
@@ -875,10 +1023,22 @@ public class Game {
         }
     }
 
+    /**
+     * Gets ingredient tips remembered for each potion.
+     *
+     * @return immutable map of potion names to clues
+     */
     public Map<String, List<String>> getRecipeTips() {
         return Map.copyOf(recipeTips);
     }
 
+    /**
+     * Gets the base market price for an ingredient.
+     *
+     * @param herb ingredient name
+     * @return herb price
+     * @throws IllegalArgumentException if the ingredient is unknown
+     */
     public int herbPrice(String herb) {
         if (!ingredientNames.contains(herb)) {
             throw new IllegalArgumentException("Unknown ingredient.");
@@ -888,6 +1048,12 @@ public class Game {
             : 1 + Math.floorMod(herb.hashCode(), 3) + dailyShift;
     }
 
+    /**
+     * Quotes the sale price for a three-ingredient recipe.
+     *
+     * @param recipe selected ingredients
+     * @return marked-up potion price
+     */
     public int potionPrice(List<String> recipe) {
         if (recipe == null || recipe.size() != RECIPE_SIZE
             || recipe.stream().distinct().count() != RECIPE_SIZE) {
@@ -904,6 +1070,14 @@ public class Game {
         return (cost * 115 + 99) / 100;
     }
 
+    /**
+     * Applies reputation trust and haggle adjustments to a base price.
+     *
+     * @param base positive base price
+     * @param selling whether the player is selling to a customer
+     * @param haggle valid haggle percentage
+     * @return adjusted price
+     */
     public int dealPrice(int base, boolean selling, int haggle) {
         if (base <= 0) {
             throw new IllegalArgumentException("Price must be positive.");
@@ -916,6 +1090,12 @@ public class Game {
         return Math.max(1, (int) ((scaled + 5_000) / 10_000));
     }
 
+    /**
+     * Validates a haggling percentage.
+     *
+     * @param haggle value to validate
+     * @throws IllegalArgumentException if the value is unsupported
+     */
     public static void validateHaggle(int haggle) {
         switch (Math.abs(haggle)) {
             case 0:
@@ -933,6 +1113,11 @@ public class Game {
         player.decreaseReputation(haggle / 5);
     }
 
+    /**
+     * Gets potion formulas currently offered by a recipe dealer.
+     *
+     * @return immutable offer names
+     */
     public List<String> recipeOffers() {
         Customer customer = currentCustomer();
         if (customer instanceof RecipeDealer) {
@@ -949,6 +1134,12 @@ public class Game {
         return List.of();
     }
 
+    /**
+     * Gets the purchase price of a potion formula.
+     *
+     * @param potion potion name
+     * @return formula price
+     */
     public int recipeOfferPrice(String potion) {
         return (potionPrice(offeredRecipe(potion)) + 1) / 2;
     }
@@ -965,10 +1156,23 @@ public class Game {
         return recipe;
     }
 
+    /**
+     * Buys a formula by offer number.
+     *
+     * @param item one-based offer number
+     * @return purchase cost
+     */
     public int buyRecipe(int item) {
         return buyRecipe(item, 0);
     }
 
+    /**
+     * Buys a formula with haggling.
+     *
+     * @param item one-based offer number
+     * @param haggle valid haggle percentage
+     * @return purchase cost
+     */
     public int buyRecipe(int item, int haggle) {
         requireOpen();
         Customer customer = currentCustomer();
@@ -991,6 +1195,12 @@ public class Game {
         return price;
     }
 
+    /**
+     * Reports whether a formula contains herbs not yet unlocked.
+     *
+     * @param potion offered potion name
+     * @return {@code true} if locked herbs are required
+     */
     public boolean recipeOfferNeedsLockedHerbs(String potion) {
         return !availableIngredients.containsAll(offeredRecipe(potion));
     }
@@ -1001,10 +1211,25 @@ public class Game {
         }
     }
 
+    /**
+     * Buys herbs from the current herb vendor.
+     *
+     * @param item one-based offer number
+     * @param quantity amount to purchase
+     * @return purchase cost
+     */
     public int buyHerb(int item, int quantity) {
         return buyHerb(item, quantity, 0);
     }
 
+    /**
+     * Buys herbs with haggling.
+     *
+     * @param item one-based offer number
+     * @param quantity amount to purchase
+     * @param haggle valid haggle percentage
+     * @return purchase cost
+     */
     public int buyHerb(int item, int quantity, int haggle) {
         requireOpen();
         if (!(currentCustomer() instanceof HerbVendor)) {
@@ -1038,51 +1263,112 @@ public class Game {
         return total;
     }
 
+    /**
+     * Gets the herbs offered by the current vendor.
+     *
+     * @return immutable vendor offer list
+     */
     public List<String> vendorOffers() {
         Customer customer = currentCustomer();
         return customer instanceof HerbVendor ? ((HerbVendor) customer).getOffers() : List.of();
     }
 
+    /**
+     * Reports whether Moonpetal purchase requirements are satisfied.
+     *
+     * @return {@code true} if Moonpetal is available
+     */
     public boolean canBuyRareHerb() {
         return getReputation() >= RARE_REPUTATION && dailySales >= RARE_DAILY_SALES;
     }
 
+    /**
+     * Gets available stock for an herb.
+     *
+     * @param herb herb name
+     * @return stock quantity
+     */
     public int stockOf(String herb) {
         return stock.getOrDefault(herb, 0);
     }
 
+    /**
+     * Gets the player's gold balance.
+     *
+     * @return gold
+     */
     public int getGold() {
         return gold;
     }
 
+    /**
+     * Gets the current day number.
+     *
+     * @return day
+     */
     public int getDay() {
         return day;
     }
 
+    /**
+     * Gets the number of correct orders completed today.
+     *
+     * @return daily correct-sales count
+     */
     public int getDailySales() {
         return dailySales;
     }
 
+    /**
+     * Gets the net gold change since the day began.
+     *
+     * @return net gold change
+     */
     public int getDailyGoldChange() {
         return gold - openingGold;
     }
 
+    /**
+     * Gets the player's reputation.
+     *
+     * @return reputation
+     */
     public int getReputation() {
         return player.getReputation();
     }
 
+    /**
+     * Gets the player's name.
+     *
+     * @return player name
+     */
     public String getPlayerName() {
         return player.getName();
     }
 
+    /**
+     * Calculates the final score.
+     *
+     * @return reputation plus discovered potion count
+     */
     public int getScore() {
         return getReputation() + getDiscoveredPotionCount();
     }
 
+    /**
+     * Gets the number of discovered potion types.
+     *
+     * @return discovered potion count
+     */
     public int getDiscoveredPotionCount() {
         return player.getSavedRecipes().size();
     }
 
+    /**
+     * Gets advanced formulas unlocked for the recipe book.
+     *
+     * @return immutable map of final potions to components
+     */
     public Map<String, List<String>> getAdvancedFormulas() {
         if (!advancedOrdersUnlocked) {
             return Map.of();
@@ -1092,6 +1378,11 @@ public class Game {
             "Winterward Elixir", NEW_POTIONS.subList(1, 3));
     }
 
+    /**
+     * Gets all recipes discovered by the player.
+     *
+     * @return immutable map of potion names to recipe combinations
+     */
     public Map<String, List<List<String>>> getDiscoveredRecipes() {
         Map<String, List<List<String>>> discoveries = new java.util.TreeMap<>();
         player.getSavedRecipes().forEach((potion, recipesForPotion) -> {
@@ -1104,14 +1395,29 @@ public class Game {
         return Collections.unmodifiableMap(discoveries);
     }
 
+    /**
+     * Gets every ingredient name known to the game.
+     *
+     * @return immutable ingredient-name list
+     */
     public List<String> getIngredientNames() {
         return List.copyOf(ingredientNames);
     }
 
+    /**
+     * Gets ingredients currently unlocked for brewing.
+     *
+     * @return immutable available ingredient list
+     */
     public List<String> getAvailableIngredients() {
         return List.copyOf(availableIngredients);
     }
 
+    /**
+     * Gets the initial recipe assigned to this game.
+     *
+     * @return immutable starter recipe
+     */
     public List<String> starterRecipe() {
         return starterRecipe;
     }

@@ -67,7 +67,7 @@ public class AdvancedOrderTest {
         for (int day = 1; day < 3; day++) {
             while (!game.isDayClosed()) {
                 assertFalse(game.currentCustomer() instanceof AdvancedOrder);
-                game.declineCustomer();
+                GameTestSupport.declineForSetup(game);
             }
             game.startNextDay();
         }
@@ -85,7 +85,7 @@ public class AdvancedOrderTest {
                     assertTrue(game.getAdvancedFormulas().containsKey(advanced.getDesiredPotion()));
                     found = true;
                 }
-                game.declineCustomer();
+                GameTestSupport.declineForSetup(game);
             }
         }
         assertTrue(found);
@@ -93,14 +93,14 @@ public class AdvancedOrderTest {
 
     private void moveTo(Game game, Predicate<Customer> target) {
         while (!game.isDayClosed() && !target.test(game.currentCustomer())) {
-            game.declineCustomer();
+            GameTestSupport.declineForSetup(game);
         }
         assertFalse(game.isDayClosed());
     }
 
     private void closeDay(Game game) {
         while (!game.isDayClosed()) {
-            game.declineCustomer();
+            GameTestSupport.declineForSetup(game);
         }
     }
 }

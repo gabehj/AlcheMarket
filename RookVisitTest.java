@@ -116,11 +116,11 @@ public class RookVisitTest {
     private RookVisit nextVisit(Game game) {
         assertTrue(game.getDay() < 5);
         while (!game.isDayClosed()) {
-            game.declineCustomer();
+            GameTestSupport.declineForSetup(game);
         }
         game.startNextDay();
         while (!game.isDayClosed() && !(game.currentCustomer() instanceof RookVisit)) {
-            game.declineCustomer();
+            GameTestSupport.declineForSetup(game);
         }
         assertFalse("Rook should visit today", game.isDayClosed());
         return (RookVisit) game.currentCustomer();

@@ -34,7 +34,7 @@ public class CustomerDialogueTest {
         assertTrue(transcript.contains("already in the cauldron"));
         assertTrue(transcript.contains("Select 3 ingredients."));
         assertNotSame(first, game.currentCustomer());
-        assertEquals(65, game.getReputation());
+        assertEquals(55, game.getReputation());
         int nextOrder = transcript.lastIndexOf(game.currentCustomer().getName() + " / ");
         assertTrue(nextOrder >= 0);
         assertTrue(transcript.substring(nextOrder).contains("Cauldron  [ ] + [ ] + [ ]"));

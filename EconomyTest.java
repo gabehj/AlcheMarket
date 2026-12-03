@@ -68,16 +68,16 @@ public class EconomyTest {
         List<String> recipe = game.starterRecipe();
         for (int day = 1; day <= 3; day++) {
             while (!game.currentCustomer().getName().equals("Villager")) {
-                game.declineCustomer();
+                GameTestSupport.declineForSetup(game);
             }
             assertEquals(Game.Outcome.CORRECT, game.serve(recipe));
             while (!game.isDayClosed()) {
-                game.declineCustomer();
+                GameTestSupport.declineForSetup(game);
             }
             game.startNextDay();
         }
         while (!game.currentCustomer().getName().equals("Villager")) {
-            game.declineCustomer();
+            GameTestSupport.declineForSetup(game);
         }
         Customer buyer = game.currentCustomer();
         int gold = game.getGold();
@@ -121,7 +121,7 @@ public class EconomyTest {
         assertEquals(restock, game.buyHerb(game.vendorOffers().indexOf(herb) + 1, 2));
         assertEquals(initialOffers, game.vendorOffers());
         while (!game.isDayClosed()) {
-            game.declineCustomer();
+            GameTestSupport.declineForSetup(game);
         }
         assertEquals(earned - restock, game.getDailyGoldChange());
         game.startNextDay();
@@ -141,27 +141,36 @@ public class EconomyTest {
 
     @Test
     public void moonpetalUnlocksOneSpecialOrderAndPaysOnDelivery() {
-        Game game = new Game("Tester", 0L);
-        List<String> starting = game.getAvailableIngredients();
-        game.serve(game.starterRecipe());
-        while (!game.currentCustomer().getName().equals("Buyer 5")) {
-            game.declineCustomer();
-        }
+        Game game = new Game("Tester", 68L);
+        List<String> starter = game.starterRecipe();
+        assertEquals(Game.Outcome.CORRECT, game.serve(starter));
+        assertFalse(game.canBuyRareHerb());
+        game.declineCustomer();
+        assertEquals(Game.Outcome.CORRECT, game.serve(starter));
+
+        // Restock for the remaining ordinary orders while keeping reputation above the gate.
+        game.buyHerb(1, 1);
+        game.buyHerb(2, 1);
+        game.declineCustomer();
+        game.buyHerb(1, 1);
+        game.declineCustomer();
+        game.declineCustomer();
+        assertEquals(Game.Outcome.CORRECT, game.serve(starter));
+        String fourthHerb = game.getAvailableIngredients().get(3);
         assertEquals(Game.Outcome.CORRECT,
-            game.serve(List.of(starting.get(0), starting.get(2), starting.get(3))));
+            game.serve(List.of(starter.get(0), fourthHerb, starter.get(2))));
+
         assertTrue(game.canBuyRareHerb());
-        while (!game.vendorOffers().contains(Game.RARE_HERB)) {
-            game.declineCustomer();
-        }
-        int offer = game.vendorOffers().size();
+        game.buyHerb(1, 1);
+        int offer = game.vendorOffers().indexOf(Game.RARE_HERB) + 1;
+        assertTrue(offer > 0);
         int rarePrice = game.dealPrice(game.herbPrice(Game.RARE_HERB), false, 0);
         assertEquals(rarePrice, game.buyHerb(offer, 1));
         game.buyHerb(offer, 1);
         assertEquals(1L, game.waitingCustomerNames().stream()
             .filter(name -> name.contains("Duke Lancaster")).count());
-        while (!(game.currentCustomer() instanceof SpecialCustomer)) {
-            game.declineCustomer();
-        }
+        game.declineCustomer();
+        assertTrue(game.currentCustomer() instanceof SpecialCustomer);
         int before = game.getGold();
         List<String> recipe = game.currentCustomer().getClue();
         assertTrue(recipe.contains(Game.RARE_HERB));
@@ -188,7 +197,7 @@ public class EconomyTest {
                 if (!lastOffers.isEmpty()) {
                     assertTrue(catalogs.add(java.util.Set.copyOf(lastOffers)));
                 }
-                game.declineCustomer();
+                GameTestSupport.declineForSetup(game);
             }
             assertTrue(catalogs.size() >= 2);
             assertTrue(lastOffers.contains(Game.RARE_HERB));
@@ -210,7 +219,7 @@ public class EconomyTest {
             .filter(herb -> !herb.equals(Game.RARE_HERB)).map(game::herbPrice).distinct().count() > 1);
         int before = game.herbPrice(recipe.get(0));
         while (!game.isDayClosed()) {
-            game.declineCustomer();
+            GameTestSupport.declineForSetup(game);
         }
         game.startNextDay();
         assertNotEquals(before, game.herbPrice(recipe.get(0)));
@@ -248,7 +257,7 @@ public class EconomyTest {
                 assertFalse(game.recipeOffers().isEmpty());
                 assertEquals(before - price, game.getGold());
             }
-            game.declineCustomer();
+            GameTestSupport.declineForSetup(game);
             if (customer.getClue().size() == 2) {
                 rememberedTip = true;
                 assertEquals(customer.getClue(), game.getRecipeTips().get(customer.getDesiredPotion()));
@@ -314,15 +323,13 @@ public class EconomyTest {
 
     @Test
     public void trustedRatesApplyAutomaticallyToBothSides() {
-        Game game = new Game("Tester", 0L);
+        Game game = new Game("Tester", 68L);
         assertEquals(100, game.dealPrice(100, false, 0));
         assertEquals(100, game.dealPrice(100, true, 0));
-        List<String> starting = game.getAvailableIngredients();
-        game.serve(game.starterRecipe());
-        while (!game.currentCustomer().getName().equals("Buyer 5")) {
-            game.declineCustomer();
-        }
-        game.serve(List.of(starting.get(0), starting.get(2), starting.get(3)));
+        List<String> starter = game.starterRecipe();
+        assertEquals(Game.Outcome.CORRECT, game.serveWithDetails(starter, -50).getOutcome());
+        game.declineCustomer();
+        assertEquals(Game.Outcome.CORRECT, game.serve(starter));
         assertEquals(80, game.getReputation());
         assertEquals(95, game.dealPrice(100, false, 0));
         assertEquals(105, game.dealPrice(100, true, 0));

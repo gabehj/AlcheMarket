@@ -1,7 +1,15 @@
 
 import java.util.Scanner;
 
+/**
+ * Application entry point for the AlcheMarket console game.
+ */
 public class Main {
+    /**
+     * Starts a game, optionally using a deterministic random seed.
+     *
+     * @param args optional {@code --seed <integer>} arguments
+     */
     public static void main(String[] args) {
         Long seed = null;
         if (args.length != 0) {

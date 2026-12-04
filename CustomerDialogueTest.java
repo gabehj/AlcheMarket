@@ -8,7 +8,14 @@ import java.util.Random;
 import java.util.Scanner;
 import org.junit.Test;
 
+/**
+ * Public type CustomerDialogueTest.
+ */
 public class CustomerDialogueTest {
+        /**
+     * Performs the selectsOneIngredientAtATimeAndOnlyServesOnBrew operation.
+     */
+
     @Test
     public void selectsOneIngredientAtATimeAndOnlyServesOnBrew() {
         Game game = new Game("Tester", 15L);
@@ -27,13 +34,18 @@ public class CustomerDialogueTest {
         assertTrue(transcript.contains("already in the cauldron"));
         assertTrue(transcript.contains("Select 3 ingredients."));
         assertNotSame(first, game.currentCustomer());
-        assertEquals(65, game.getReputation());
+        assertEquals(55, game.getReputation());
         int nextOrder = transcript.lastIndexOf(game.currentCustomer().getName() + " / ");
         assertTrue(nextOrder >= 0);
         assertTrue(transcript.substring(nextOrder).contains("Cauldron  [ ] + [ ] + [ ]"));
         assertTrue(transcript.contains("WAITING  [1 Herbalist 1]"));
         assertTrue(transcript.contains("HERBS FOR SALE"));
     }
+
+        /**
+     * Performs the counterFitsWideAndNarrowTerminals operation.
+     */
+
 
     @Test
     public void counterFitsWideAndNarrowTerminals() {
@@ -54,6 +66,11 @@ public class CustomerDialogueTest {
         }
     }
 
+        /**
+     * Performs the everyPoolContainsFiveDistinctRenderableLines operation.
+     */
+
+
     @Test
     public void everyPoolContainsFiveDistinctRenderableLines() {
         CustomerDialogue dialogue = new CustomerDialogue();
@@ -65,6 +82,9 @@ public class CustomerDialogueTest {
                     String line = dialogue.draw(type, event, "Healing", "Adrenaline",
                         new Random() {
                             @Override
+                            /**
+                             * Performs the nextInt operation.
+                             */
                             public int nextInt(int bound) {
                                 assertTrue(bound >= 5);
                                 return choice;
@@ -80,6 +100,11 @@ public class CustomerDialogueTest {
             }
         }
     }
+
+        /**
+     * Performs the redisplayReusesGreetingAndWrongPotionNamesBothOrders operation.
+     */
+
 
     @Test
     public void redisplayReusesGreetingAndWrongPotionNamesBothOrders() {

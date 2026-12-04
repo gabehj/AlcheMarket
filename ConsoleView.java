@@ -9,6 +9,9 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 
+/**
+ * Renders AlcheMarket state and reads console input with optional ANSI styling.
+ */
 public class ConsoleView {
     private static final String DIVIDER = "----------------------------------------------------------------";
     private static final String GOLD = "1;33";
@@ -25,6 +28,12 @@ public class ConsoleView {
     private final Random dialogueRandom = new Random();
     private final int width;
 
+    /**
+     * Creates a console view using detected terminal width.
+     *
+     * @param input input scanner
+     * @param output output stream
+     */
     public ConsoleView(Scanner input, PrintStream output) {
         this(input, output, terminalWidth(System.getenv("COLUMNS")));
     }
@@ -56,14 +65,27 @@ public class ConsoleView {
         }
     }
 
+    /**
+     * Reads one line of console input.
+     *
+     * @return entered line, or {@code null} at end of input
+     */
     public String readLine() {
         return input.hasNextLine() ? input.nextLine() : null;
     }
 
+    /**
+     * Prints a message followed by a newline.
+     *
+     * @param message text to print
+     */
     public void showMessage(String message) {
         output.println(message);
     }
 
+    /**
+     * Clears the screen when running interactively.
+     */
     public void refresh() {
         if (interactiveTerminal) {
             output.print("\033[2J\033[H");
@@ -73,11 +95,22 @@ public class ConsoleView {
         }
     }
 
+    /**
+     * Prints an input prompt for the named player.
+     *
+     * @param playerName player name
+     */
     public void prompt(String playerName) {
         output.print(color(playerName + "> ", CYAN));
         output.flush();
     }
 
+    /**
+     * Generates a greeting for the current customer.
+     *
+     * @param customer customer to greet
+     * @return greeting text
+     */
     public String greetingFor(Customer customer) {
         if (customer instanceof SpecialCustomer) {
             return "Princess Debian needs a Lunar Remedy. I will pay the market price.";
@@ -86,6 +119,19 @@ public class ConsoleView {
             customer.getDesiredPotion(), "", dialogueRandom);
     }
 
+    /**
+     * Displays Rook the ferryman's card encounter.
+     *
+     * @param rook Rook encounter state
+     * @param day current day
+     * @param gold current gold
+     * @param reputation current reputation
+     * @param story whether Rook's story panel is expanded
+     * @param feedback action feedback
+     */
+    /**
+     * Performs the showRook operation.
+     */
     public void showRook(RookVisit rook, int day, int gold, int reputation,
         boolean story, String feedback) {
         int inner = width - 4;
@@ -127,6 +173,23 @@ public class ConsoleView {
         }
     }
 
+    /**
+     * Displays an advanced potion order and brewing bench.
+     *
+     * @param order advanced order
+     * @param day current day
+     * @param gold current gold
+     * @param reputation current reputation
+     * @param ingredients available ingredients
+     * @param selected selected ingredients
+     * @param stock stock lookup function
+     * @param story whether the royal story is expanded
+     * @param haggle active haggle percentage
+     * @param feedback action feedback
+     */
+    /**
+     * Performs the showAdvancedOrder operation.
+     */
     public void showAdvancedOrder(AdvancedOrder order, int day, int gold, int reputation,
         List<String> ingredients, List<String> selected, ToIntFunction<String> stock,
         boolean story, int haggle, String feedback) {
@@ -241,6 +304,20 @@ public class ConsoleView {
         }
     }
 
+    /**
+     * Displays the standard turn using default game presentation values.
+     *
+     * @param customer current customer
+     * @param ingredients available ingredients
+     * @param selected selected ingredients
+     * @param reputation current reputation
+     * @param waiting waiting customer names
+     * @param greeting current greeting
+     * @param feedback action feedback
+     */
+    /**
+     * Performs the showTurn operation.
+     */
     public void showTurn(Customer customer, List<String> ingredients,
         List<String> selected, int reputation, List<String> waiting, String greeting,
         String feedback) {
@@ -249,6 +326,32 @@ public class ConsoleView {
             List.of(), List.of(), 0, 0);
     }
 
+    /**
+     * Displays a complete standard turn panel.
+     *
+     * @param customer current customer
+     * @param ingredients available ingredients
+     * @param selected selected ingredients
+     * @param reputation current reputation
+     * @param waiting waiting customer names
+     * @param greeting current greeting
+     * @param feedback action feedback
+     * @param day current day
+     * @param gold current gold
+     * @param dailySales correct orders today
+     * @param offers vendor or dealer offers
+     * @param rareUnlocked whether rare herbs are unlocked
+     * @param stock stock lookup function
+     * @param price offer-price lookup function
+     * @param needsLockedHerbs formula dependency predicate
+     * @param knownRecipes recipes known for the requested potion
+     * @param rememberedTip saved ingredient clue
+     * @param haggle active haggle percentage
+     * @param saleQuote quoted delivery price
+     */
+    /**
+     * Performs the showTurn operation.
+     */
     public void showTurn(Customer customer, List<String> ingredients, List<String> selected,
         int reputation, List<String> waiting, String greeting, String feedback,
         int day, int gold, int dailySales, List<String> offers, boolean rareUnlocked,
@@ -570,10 +673,27 @@ public class ConsoleView {
         return "";
     }
 
+    /**
+     * Prints styled feedback text.
+     *
+     * @param feedback feedback message
+     */
     public void showFeedback(String feedback) {
         showMessage(color(feedback, feedbackColor(feedback)));
     }
 
+    /**
+     * Prints the end-of-day summary.
+     *
+     * @param day completed day
+     * @param gold ending gold
+     * @param sales correct sales count
+     * @param netGold net gold change
+     * @param reputation ending reputation
+     */
+    /**
+     * Performs the showDailySummary operation.
+     */
     public void showDailySummary(int day, int gold, int sales, int netGold, int reputation) {
         showMessage(color("DAY " + day + " CLOSED", GOLD));
         showMessage("Correct orders: " + sales + "  |  Net gold: " + netGold
@@ -581,6 +701,13 @@ public class ConsoleView {
         showMessage("Press Enter for the next day, or Q to quit.");
     }
 
+    /**
+     * Converts a serving result into user-facing feedback.
+     *
+     * @param customer customer receiving the result
+     * @param result brewing outcome
+     * @return formatted feedback
+     */
     public String describeOutcome(Customer customer, Game.ServiceResult result) {
         String brewed = result.getBrewedPotion();
         switch (result.getOutcome()) {
@@ -607,11 +734,21 @@ public class ConsoleView {
             customer.getDesiredPotion(), brewed, dialogueRandom);
     }
 
+    /**
+     * Prints the poison-game-over artwork.
+     */
     public void showPoisonScene() {
         AsciiArt.printPoisoned(output);
     }
 
 
+    /**
+     * Displays discovered recipes, customer tips, and advanced formulas.
+     *
+     * @param recipes discovered potion recipes
+     * @param tips remembered customer tips
+     * @param advanced unlocked advanced formulas
+     */
     public void showRecipeBook(Map<String, List<List<String>>> recipes, Map<String, List<String>> tips,
         Map<String, List<String>> advanced) {
         showMessage("");
@@ -635,6 +772,12 @@ public class ConsoleView {
         showMessage(DIVIDER);
     }
 
+    /**
+     * Displays the final victory or execution score.
+     *
+     * @param reputation final reputation
+     * @param discoveries discovered potion count
+     */
     public void showScore(int reputation, int discoveries) {
 
         showMessage("");

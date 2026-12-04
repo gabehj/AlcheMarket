@@ -4,7 +4,14 @@ import java.util.NoSuchElementException;
 import java.util.List;
 import org.junit.Test;
 
+/**
+ * Public type LinkedQueueTest.
+ */
 public class LinkedQueueTest {
+        /**
+     * Performs the preservesOrderWhenEnqueuesAndDequeuesInterleave operation.
+     */
+
     @Test
     public void preservesOrderWhenEnqueuesAndDequeuesInterleave() {
         LinkedQueue<String> queue = new LinkedQueue<>();
@@ -25,6 +32,11 @@ public class LinkedQueueTest {
         assertTrue(queue.isEmpty());
     }
 
+        /**
+     * Performs the servesInArrivalOrderAndCanBeReused operation.
+     */
+
+
     @Test
     public void servesInArrivalOrderAndCanBeReused() {
         LinkedQueue<String> queue = new LinkedQueue<>();
@@ -41,6 +53,9 @@ public class LinkedQueueTest {
         assertTrue(queue.isEmpty());
     }
 
+    /**
+     * Performs the rejectsEmptyAccessAndNullEntries operation.
+     */
     @Test
     public void rejectsEmptyAccessAndNullEntries() {
         LinkedQueue<String> queue = new LinkedQueue<>();

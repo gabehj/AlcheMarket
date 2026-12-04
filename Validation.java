@@ -4,6 +4,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.NoSuchElementException;
 
+/**
+ * Processes console commands and coordinates game actions with console rendering.
+ */
 public class Validation {
     private final Game game;
     private final ConsoleView view;
@@ -12,11 +15,20 @@ public class Validation {
     private int haggle;
     private boolean rookStory;
 
+    /**
+     * Creates a command processor.
+     *
+     * @param game game state
+     * @param view console renderer
+     */
     public Validation(Game game, ConsoleView view) {
         this.game = game;
         this.view = view;
     }
 
+    /**
+     * Runs the interactive command loop.
+     */
     public void run() {
         openTurn("");
         view.prompt(game.getPlayerName());
@@ -25,6 +37,9 @@ public class Validation {
         }
     }
 
+    /**
+     * Performs the processLine operation.
+     */
     public boolean processLine(String line) {
         if (line == null || line.strip().equalsIgnoreCase("quit")) {
             return false;
@@ -356,3 +371,9 @@ public class Validation {
             game.getRecipeTips().getOrDefault(potion, List.of()), haggle, saleQuote);
     }
 }
+    /**
+     * Processes one entered command.
+     *
+     * @param line entered command, or {@code null} to stop
+     * @return {@code true} to continue the game loop
+     */

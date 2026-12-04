@@ -8,6 +8,9 @@ import java.util.*;
  * Scale:    java AlcheMarket scale       (balance scale weighing overflowing gold)
  * Poison:   java AlcheMarket poison      (an unlucky customer drinks the wrong potion)
  */
+/**
+ * Public type AsciiArt.
+ */
 public class AsciiArt {
     static final int W = 112, H = 44;
     static final char[][] ch = new char[H][W];
@@ -238,6 +241,9 @@ public class AsciiArt {
         printPoisoned(System.out);
     }
 
+    /**
+     * Performs the printPoisoned operation.
+     */
     public static void printPoisoned(java.io.PrintStream output) {
         clearGrid();
         for (int y = 0; y < 16; y++)                                   // wall, lit green by the spill
@@ -533,6 +539,9 @@ public class AsciiArt {
         System.out.print(render(0, 0, W, H));
     }
 
+    /**
+     * Performs the main operation.
+     */
     public static void main(String[] args) {
         printGrimoire();
     }

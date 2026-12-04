@@ -4,7 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.Test;
  
+/**
+ * Public type CustomerTest.
+ */
 public class CustomerTest {
+        /**
+     * Performs the gettersReturnConstructorValues operation.
+     */
+
     @Test
     public void gettersReturnConstructorValues() {
         Customer customer = new NormalCustomer("Villager", CustomerType.TOWNSPERSON,
@@ -16,12 +23,22 @@ public class CustomerTest {
         assertEquals(List.of("Mandrake Root", "Nightshade"), customer.getClue());
     }
  
+        /**
+     * Performs the normalCustomerIsACustomer operation.
+     */
+
+ 
     @Test
     public void normalCustomerIsACustomer() {
         Object customer = new NormalCustomer("Priest", CustomerType.ELF, "Invisibility", List.of());
  
         assertTrue(customer instanceof Customer);
     }
+ 
+        /**
+     * Performs the everyCustomerTypeCanBeUsed operation.
+     */
+
  
     @Test
     public void everyCustomerTypeCanBeUsed() {
@@ -30,6 +47,11 @@ public class CustomerTest {
             assertEquals(type, customer.getType());
         }
     }
+ 
+        /**
+     * Performs the clueIsDefensivelyCopied operation.
+     */
+
  
     @Test
     public void clueIsDefensivelyCopied() {
@@ -43,6 +65,11 @@ public class CustomerTest {
         assertEquals(List.of("Mandrake Root", "Nightshade"), customer.getClue());
     }
  
+        /**
+     * Performs the clueCannotBeModifiedThroughGetter operation.
+     */
+
+ 
     @Test
     public void clueCannotBeModifiedThroughGetter() {
         Customer customer = new NormalCustomer("Villager", CustomerType.TOWNSPERSON,
@@ -54,6 +81,11 @@ public class CustomerTest {
             () -> customer.getClue().remove(0));
     }
  
+        /**
+     * Performs the emptyClueIsAllowed operation.
+     */
+
+ 
     @Test
     public void emptyClueIsAllowed() {
         Customer customer = new NormalCustomer("Soldier", CustomerType.DWARF,
@@ -61,6 +93,11 @@ public class CustomerTest {
  
         assertTrue(customer.getClue().isEmpty());
     }
+ 
+        /**
+     * Performs the nullClueIsRejected operation.
+     */
+
  
     @Test
     public void nullClueIsRejected() {

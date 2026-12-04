@@ -4,7 +4,14 @@ import java.util.List;
 import java.util.function.Predicate;
 import org.junit.Test;
 
+/**
+ * Public type AdvancedOrderTest.
+ */
 public class AdvancedOrderTest {
+        /**
+     * Performs the valeNeedsTwoBottlesAndPaysOnceAfterCombining operation.
+     */
+
     @Test
     public void valeNeedsTwoBottlesAndPaysOnceAfterCombining() {
         Game game = new Game("Tester", 0L);
@@ -49,13 +56,18 @@ public class AdvancedOrderTest {
         assertThrows(IllegalStateException.class, () -> game.combineAdvancedOrder(0));
     }
 
+        /**
+     * Performs the ordinaryTierTwoOrdersOnlyAppearAfterValeVisits operation.
+     */
+
+
     @Test
     public void ordinaryTierTwoOrdersOnlyAppearAfterValeVisits() {
         Game game = new Game("Tester", 15L);
         for (int day = 1; day < 3; day++) {
             while (!game.isDayClosed()) {
                 assertFalse(game.currentCustomer() instanceof AdvancedOrder);
-                game.declineCustomer();
+                GameTestSupport.declineForSetup(game);
             }
             game.startNextDay();
         }
@@ -73,7 +85,7 @@ public class AdvancedOrderTest {
                     assertTrue(game.getAdvancedFormulas().containsKey(advanced.getDesiredPotion()));
                     found = true;
                 }
-                game.declineCustomer();
+                GameTestSupport.declineForSetup(game);
             }
         }
         assertTrue(found);
@@ -81,14 +93,14 @@ public class AdvancedOrderTest {
 
     private void moveTo(Game game, Predicate<Customer> target) {
         while (!game.isDayClosed() && !target.test(game.currentCustomer())) {
-            game.declineCustomer();
+            GameTestSupport.declineForSetup(game);
         }
         assertFalse(game.isDayClosed());
     }
 
     private void closeDay(Game game) {
         while (!game.isDayClosed()) {
-            game.declineCustomer();
+            GameTestSupport.declineForSetup(game);
         }
     }
 }

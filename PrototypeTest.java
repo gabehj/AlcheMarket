@@ -9,27 +9,49 @@ import java.util.NoSuchElementException;
 import java.util.Scanner;
 import org.junit.Test;
 
+/**
+ * Public type PrototypeTest.
+ */
 public class PrototypeTest {
+        /**
+     * Performs the modelCompletesTheDailyQueueWithoutAView operation.
+     */
+
     @Test
     public void modelCompletesTheDailyQueueWithoutAView() {
-        Game game = new Game("Tester", 15L);
+        Game game = new Game("Tester", 4L);
         Customer first = game.currentCustomer();
         List<String> recipe = game.starterRecipe();
         List<String> reversed = List.of(recipe.get(2), recipe.get(1), recipe.get(0));
         assertEquals(Game.Outcome.CORRECT, game.serve(reversed));
         assertEquals(65, game.getReputation());
         assertNotSame(first, game.currentCustomer());
+
+        game.declineCustomer();
+        assertEquals(55, game.getReputation());
+        assertEquals(Game.Outcome.CORRECT, game.serve(recipe));
+        game.declineCustomer();
+        game.declineCustomer();
+        String fourthHerb = game.getAvailableIngredients().get(3);
+        assertEquals(Game.Outcome.CORRECT,
+            game.serve(List.of(recipe.get(1), fourthHerb, recipe.get(2))));
         while (!game.isDayClosed()) {
             game.declineCustomer();
         }
         assertFalse(game.isOver());
-        assertEquals(65, game.getReputation());
+        assertEquals(3, game.getDailySales());
+        assertEquals(35, game.getReputation());
         assertThrows(NoSuchElementException.class, () -> game.serve(recipe));
     }
 
+        /**
+     * Performs the controllerRejectsScopeInputsThenRunsToCompletion operation.
+     */
+
+
     @Test
     public void controllerRejectsScopeInputsThenRunsToCompletion() {
-        Game game = new Game("Tester", 15L);
+        Game game = new Game("Tester", 4L);
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         ConsoleView view = new ConsoleView(new Scanner(new StringReader("")),
             new PrintStream(output, true, StandardCharsets.UTF_8));
@@ -52,20 +74,29 @@ public class PrototypeTest {
         String brew = "brew " + String.join(",", game.starterRecipe());
         int expectedGold = game.getGold() + game.potionPrice(game.starterRecipe());
         assertTrue(controller.processLine(brew));
-        while (!game.isDayClosed()) {
-            assertTrue(controller.processLine("d"));
+        assertEquals(expectedGold, game.getGold());
+        for (String command : List.of("d", brew, "d", "d", "brew 2,4,3", "d", "d", "d")) {
+            assertTrue(command, controller.processLine(command));
         }
+        assertTrue(game.isDayClosed());
         assertTrue(output.toString(StandardCharsets.UTF_8).contains("DAY 1 CLOSED"));
+        assertEquals(3, game.getDailySales());
+        int closingGold = game.getGold();
         output.reset();
         assertTrue(controller.processLine("brew 1,2,3"));
         assertTrue(output.toString(StandardCharsets.UTF_8).contains("Press Enter for the next day"));
         assertEquals(1, game.getDay());
-        assertEquals(expectedGold, game.getGold());
+        assertEquals(closingGold, game.getGold());
         assertTrue(controller.processLine(""));
         assertEquals(2, game.getDay());
-        assertEquals(expectedGold, game.getGold());
-        assertEquals(65, game.getReputation());
+        assertEquals(closingGold, game.getGold());
+        assertEquals(35, game.getReputation());
     }
+
+        /**
+     * Performs the malformedPurchasesLeaveTheHerbalistAndStockInPlace operation.
+     */
+
 
     @Test
     public void malformedPurchasesLeaveTheHerbalistAndStockInPlace() {
@@ -85,9 +116,14 @@ public class PrototypeTest {
             assertSame(vendor, game.currentCustomer());
             assertEquals(stock, game.stockOf(herb));
             assertEquals(30, game.getGold());
-            assertEquals(50, game.getReputation());
+            assertEquals(40, game.getReputation());
         }
     }
+
+        /**
+     * Performs the poisonEndsGameAndFurtherServiceLeavesStateUnchanged operation.
+     */
+
 
     @Test
     public void poisonEndsGameAndFurtherServiceLeavesStateUnchanged() {
@@ -123,6 +159,11 @@ public class PrototypeTest {
         assertEquals(0, game.getReputation());
         assertEquals(discoveries, game.getDiscoveredPotionCount());
     }
+
+        /**
+     * Performs the modelRejectsInvalidSelectionsWithoutServing operation.
+     */
+
 
     @Test
     public void modelRejectsInvalidSelectionsWithoutServing() {

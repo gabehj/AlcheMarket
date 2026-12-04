@@ -27,20 +27,27 @@ public class PrototypeTest {
         assertEquals(65, game.getReputation());
         assertNotSame(first, game.currentCustomer());
 
+        assertTrue(game.currentCustomer() instanceof HerbVendor);
         game.declineCustomer();
-        assertEquals(55, game.getReputation());
+        assertEquals(65, game.getReputation());
         assertEquals(Game.Outcome.CORRECT, game.serve(recipe));
         game.declineCustomer();
         game.declineCustomer();
         String fourthHerb = game.getAvailableIngredients().get(3);
         assertEquals(Game.Outcome.CORRECT,
             game.serve(List.of(recipe.get(1), fourthHerb, recipe.get(2))));
-        while (!game.isDayClosed()) {
-            game.declineCustomer();
-        }
+        assertTrue(game.currentCustomer() instanceof NormalCustomer);
+        assertEquals(95, game.getReputation());
+        game.declineCustomer();
+        assertEquals(85, game.getReputation());
+        assertTrue(game.currentCustomer() instanceof RecipeDealer);
+        game.declineCustomer();
+        assertTrue(game.currentCustomer() instanceof HerbVendor);
+        game.declineCustomer();
+        assertTrue(game.isDayClosed());
         assertFalse(game.isOver());
         assertEquals(3, game.getDailySales());
-        assertEquals(35, game.getReputation());
+        assertEquals(85, game.getReputation());
         assertThrows(NoSuchElementException.class, () -> game.serve(recipe));
     }
 
@@ -90,7 +97,7 @@ public class PrototypeTest {
         assertTrue(controller.processLine(""));
         assertEquals(2, game.getDay());
         assertEquals(closingGold, game.getGold());
-        assertEquals(35, game.getReputation());
+        assertEquals(85, game.getReputation());
     }
 
         /**

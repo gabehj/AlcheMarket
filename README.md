@@ -125,4 +125,6 @@ Compile before presenting. Run `java -cp .d4-build Main --seed 0` for the fixed 
 
 ## GenAI Note
 
-Greek used Codex to help design and implement the counter, economy, recipe lookup, and special encounters. Greek also used Codex to draft and run tests, investigate bad-input handling, and document the D4 changes and demo. Gabe used Sonnet to help create the ASCII scenes. Kyra used GenAI to review what to add or remove in the tests.
+Greek used GenAI to help design and implement the counter, economy, recipe lookup, and special encounters. Greek also used GenAI to run tests, investigate bad-input handling, and document the D4 changes and demo. Gabe used Sonnet to help create the ASCII scenes. Kyra used GenAI to review what to add or remove in the tests.
+
+Since D4, the team has used GenAI to review the full JUnit test suite and help fix test failures to keep the project reliable and stable.

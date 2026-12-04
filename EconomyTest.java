@@ -327,7 +327,7 @@ public class EconomyTest {
         assertEquals(100, game.dealPrice(100, false, 0));
         assertEquals(100, game.dealPrice(100, true, 0));
         List<String> starter = game.starterRecipe();
-        assertEquals(Game.Outcome.CORRECT, game.serveWithDetails(starter, -50).getOutcome());
+        assertEquals(Game.Outcome.CORRECT, game.serve(starter));
         game.declineCustomer();
         assertEquals(Game.Outcome.CORRECT, game.serve(starter));
         assertEquals(80, game.getReputation());

@@ -770,7 +770,10 @@ public class Game {
 
     public void declineCustomer() {
         requireOpen();
-        if (currentCustomer() instanceof RookVisit) {
+
+        Customer visitor = currentCustomer();
+
+        if (visitor instanceof RookVisit) {
             RookVisit rook = currentRook();
             if (rook.hasDrawn() || rook.getNumber() == 4) {
                 throw new IllegalStateException("Finish the encounter before moving on.");
@@ -778,11 +781,17 @@ public class Game {
             rookLastResult = RookVisit.Result.DECLINED;
         }
 
-        player.decreaseReputation(10);
-        Customer visitor = customers.dequeue();
+        // Only decrease reputation when declining an actual customer.
+        if (!(visitor instanceof HerbVendor) && !(visitor instanceof RecipeDealer)) {
+            player.decreaseReputation(10);
+        }
+
+        customers.dequeue();
+
         if (visitor instanceof AdvancedOrder && ((AdvancedOrder) visitor).isRoyalVisit()) {
             advancedOrdersUnlocked = true;
         }
+
         rememberTip(visitor);
     }
 
